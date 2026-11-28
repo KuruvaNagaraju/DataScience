@@ -1,5 +1,5 @@
 """Render a Result as auditable markdown/plain text or JSON."""
-# from __future__ import annotations
+from __future__ import annotations
 
 import json
 

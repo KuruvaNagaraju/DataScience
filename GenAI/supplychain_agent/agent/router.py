@@ -19,7 +19,7 @@ _STOP = {"the", "a", "an", "of", "is", "are", "in", "on", "to", "and", "or", "do
          "if", "for", "by", "than", "that", "it", "this", "be", "any", "there", "with", "as", "at", "from"}
 
 
-def tokenize(text: str) -> list(str):
+def tokenize(text: str) -> list[str]:
     toks = re.findall(r"[a-z0-9]+", text.lower().replace("_", " "))
     out = []
     for t in toks:
@@ -38,24 +38,24 @@ def tokenize(text: str) -> list(str):
 
 
 class BM25Router:
-    def __init__(self, playbooks: list(Playbook), k1: float = 1.5, b: float = 0.75):
+    def __init__(self, playbooks: list[Playbook], k1: float = 1.5, b: float = 0.75):
         self.k1, self.b = k1, b
         self.pbs = playbooks
-        self.docs: list(list(str)) = []
+        self.docs: list[list[str]] = []
         for pb in playbooks:
             body = " ".join([pb.title, pb.description, " ".join(pb.examples), " ".join(pb.keywords) * 2])
             self.docs.append(tokenize(body))
         self.avgdl = sum(len(d) for d in self.docs) / max(len(self.docs), 1)
-        self.df: dict(str, int) = defaultdict(int)
-        self.postings: dict(str, list(tuple(int, int))) = defaultdict(list)
+        self.df: dict[str, int] = defaultdict(int)
+        self.postings: dict[str, list[tuple[int, int]]] = defaultdict(list)
         for i, d in enumerate(self.docs):
             for term, tf in Counter(d).items():
                 self.df[term] += 1
                 self.postings[term].append((i, tf))
 
-    def rank(self, query: str, top_k: int = 5) -> list(tuple(Playbook, float)):
+    def rank(self, query: str, top_k: int = 5) -> list[tuple[Playbook, float]]:
         n = len(self.docs)
-        scores: dict(int, float) = defaultdict(float)
+        scores: dict[int, float] = defaultdict(float)
         for term in set(tokenize(query)):
             if term not in self.postings:
                 continue

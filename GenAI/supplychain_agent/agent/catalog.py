@@ -5,11 +5,11 @@ is a Python literal. Playbooks declare which (table, columns) they need and the
 harness validates those against this catalog *before* touching any data, so
 schema drift fails fast with a precise message instead of a wrong number.
 """
-#from __future__ import annotations
+from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-TABLES: dict(str, dict) = {
+TABLES: dict[str, dict] = {
     "supplier_master": {
         "description": "Supplier identity and risk classification",
         "columns": ["supplier_id", "supplier_name", "category", "region", "contract_terms", "risk_tier"],
@@ -47,7 +47,7 @@ class SchemaError(Exception):
     pass
 
 
-def validate_requirements(requires: dict(str, list(str)), loaded_columns: dict(str, list(str))) -> None:
+def validate_requirements(requires: dict[str, list[str]], loaded_columns: dict[str, list[str]]) -> None:
     """Raise SchemaError if any required table/column is missing from the loaded data."""
     problems = []
     for table, cols in requires.items():

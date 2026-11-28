@@ -18,7 +18,7 @@ _DOWN = r"decrease[sd]?|fall[s]?|fell|drop(?:s|ped)?|decline[sd]?|reduce[sd]?|lo
 class SupplierMatch:
     supplier_id: int | None
     supplier_name: str | None
-    candidates: list(str) = field(default_factory=list)
+    candidates: list[str] = field(default_factory=list)
     note: str | None = None
 
 

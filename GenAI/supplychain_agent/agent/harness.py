@@ -23,7 +23,7 @@ log = logging.getLogger("agent.harness")
 class Answer:
     result: Result
     routing_note: str = ""
-    candidates: list(tuple(str, float)) = field(default_factory=list)
+    candidates: list[tuple[str, float]] = field(default_factory=list)
 
     def text(self) -> str:
         return to_text(self.result, self.routing_note)
@@ -34,7 +34,7 @@ class Harness:
         self.store = DataStore(data_path)
         self.router = BM25Router(list(REGISTRY.values()))
         self.use_llm, self.llm_client = use_llm, llm_client
-        self._cache: dict(tuple, Result) = {}
+        self._cache: dict[tuple, Result] = {}
 
     def ask(self, question: str) -> Answer:
         question = question.strip()
@@ -51,7 +51,7 @@ class Harness:
             if plan:
                 order.sort(key=lambda p: p.id != plan["playbook_id"])
 
-        blocked: list(tuple(str, list(str), list(str))) = []
+        blocked: list[tuple[str, list[str], list[str]]] = []
         for pb in order:
             out = pb.fill_slots(question, self.store)
             if out.missing:
