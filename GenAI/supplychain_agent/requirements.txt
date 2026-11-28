@@ -1,10 +1,11 @@
+# Core dependencies
 pandas>=2.0
 numpy>=1.24
-openpyxl>=3.1
 scipy>=1.10
+openpyxl>=3.1
+
+# Development and testing
 pytest>=7.0
-pandas>=2.0
-scipy>=1.10
-openpyxl>=3.1
-# optional: single-shot LLM planner (the harness works fully offline without it)
+
+# Optional: LLM-based playbook selection - single-shot LLM planner (the harness works fully offline without it)
 # anthropic>=0.40
