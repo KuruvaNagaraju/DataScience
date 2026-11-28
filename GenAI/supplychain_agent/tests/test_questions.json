@@ -1,0 +1,405 @@
+[
+  {
+    "id": "WI-01",
+    "kind": "what_if",
+    "playbook": "fillrate_change",
+    "question": "What if the fill rate of Falcon Component Works decreases by 5%?",
+    "note": "baseline relative decrease",
+    "expected": {
+      "supplier_id": 200073,
+      "mode": "relative",
+      "scenarios": [
+        {
+          "x_signed": -5,
+          "new_fill_pct": 83.714,
+          "gap_pp": 4.406000000000006,
+          "extra_shortfall_units": 1310.7850000000017,
+          "exposure_value": 400902.05015000055,
+          "reliability_delta": 2.203000000000003
+        }
+      ],
+      "latest_fill_pct": 88.12,
+      "annual_ordered_qty": 29750,
+      "avg_unit_cost": 305.8488235294118
+    },
+    "warnings_contain": []
+  },
+  {
+    "id": "WI-02",
+    "kind": "what_if",
+    "playbook": "fillrate_change",
+    "question": "What if the fill rate of Atlas Component Works increases by 3 percentage points?",
+    "note": "explicit pp mode",
+    "expected": {
+      "supplier_id": 200657,
+      "mode": "pp",
+      "scenarios": [
+        {
+          "x_signed": 3,
+          "new_fill_pct": 91.62,
+          "gap_pp": -3.0,
+          "extra_shortfall_units": -106.5,
+          "exposure_value": -39042.9,
+          "reliability_delta": -1.5
+        }
+      ],
+      "latest_fill_pct": 88.62,
+      "annual_ordered_qty": 3550,
+      "avg_unit_cost": 366.6
+    },
+    "warnings_contain": []
+  },
+  {
+    "id": "WI-03",
+    "kind": "what_if",
+    "playbook": "fillrate_change",
+    "question": "What if the fill rate of Orion Materials Ltd drops by 10%?",
+    "note": "supplier with ZERO POs in the trailing window -> exposure 0, flagged",
+    "expected": {
+      "supplier_id": 200000,
+      "mode": "relative",
+      "scenarios": [
+        {
+          "x_signed": -10,
+          "new_fill_pct": 76.077,
+          "gap_pp": 8.453000000000003,
+          "extra_shortfall_units": 0.0,
+          "exposure_value": 0.0,
+          "reliability_delta": 4.2265000000000015
+        }
+      ],
+      "latest_fill_pct": 84.53,
+      "annual_ordered_qty": 0,
+      "avg_unit_cost": 54.2452977608385
+    },
+    "warnings_contain": [
+      "No purchase orders"
+    ]
+  },
+  {
+    "id": "WI-04",
+    "kind": "what_if",
+    "playbook": "fillrate_change",
+    "question": "What if the fill rate of Sterling Fabrication Inc increases by 10%?",
+    "note": "single-SKU supplier; new fill rate would exceed 100%",
+    "expected": {
+      "supplier_id": 200365,
+      "mode": "relative",
+      "scenarios": [
+        {
+          "x_signed": 10,
+          "new_fill_pct": 100.0,
+          "gap_pp": -5.530000000000001,
+          "extra_shortfall_units": -938.9940000000001,
+          "exposure_value": -133947.49410000004,
+          "reliability_delta": -2.7650000000000006
+        }
+      ],
+      "latest_fill_pct": 94.47,
+      "annual_ordered_qty": 16980,
+      "avg_unit_cost": 142.65
+    },
+    "warnings_contain": [
+      "capped"
+    ]
+  },
+  {
+    "id": "WI-05",
+    "kind": "what_if",
+    "playbook": "fillrate_change",
+    "question": "What if supplier 200584 fill rate falls by 4%?",
+    "note": "id lookup; 1 PO in window",
+    "expected": {
+      "supplier_id": 200584,
+      "mode": "relative",
+      "scenarios": [
+        {
+          "x_signed": -4,
+          "new_fill_pct": 82.6656,
+          "gap_pp": 3.4444000000000017,
+          "extra_shortfall_units": 25.833000000000013,
+          "exposure_value": 10826.351970000005,
+          "reliability_delta": 1.7222000000000008
+        }
+      ],
+      "latest_fill_pct": 86.11,
+      "annual_ordered_qty": 750,
+      "avg_unit_cost": 419.09
+    },
+    "warnings_contain": [
+      "Low sample"
+    ]
+  },
+  {
+    "id": "WI-06",
+    "kind": "what_if",
+    "playbook": "fillrate_change",
+    "question": "What if the fill rate of Cascade Parts Group increases or decreases by 5%?",
+    "note": "no direction -> both scenarios; single SKU",
+    "expected": {
+      "supplier_id": 200292,
+      "mode": "relative",
+      "scenarios": [
+        {
+          "x_signed": 5,
+          "new_fill_pct": 84.53550000000001,
+          "gap_pp": -4.025500000000008,
+          "extra_shortfall_units": -225.42800000000045,
+          "exposure_value": -107682.44704000022,
+          "reliability_delta": -2.012750000000004
+        },
+        {
+          "x_signed": -5,
+          "new_fill_pct": 76.4845,
+          "gap_pp": 4.025500000000008,
+          "extra_shortfall_units": 225.42800000000045,
+          "exposure_value": 107682.44704000022,
+          "reliability_delta": 2.012750000000004
+        }
+      ],
+      "latest_fill_pct": 80.51,
+      "annual_ordered_qty": 5600,
+      "avg_unit_cost": 477.68
+    },
+    "warnings_contain": []
+  },
+  {
+    "id": "WI-07",
+    "kind": "what_if",
+    "playbook": "fillrate_change",
+    "question": "What if Silverline Supply Co fill rate drops by 2.5 percentage points?",
+    "note": "single SKU, 1 PO in window",
+    "expected": {
+      "supplier_id": 200730,
+      "mode": "pp",
+      "scenarios": [
+        {
+          "x_signed": -2.5,
+          "new_fill_pct": 75.67,
+          "gap_pp": 2.5,
+          "extra_shortfall_units": 250.0,
+          "exposure_value": 12372.5,
+          "reliability_delta": 1.25
+        }
+      ],
+      "latest_fill_pct": 78.17,
+      "annual_ordered_qty": 10000,
+      "avg_unit_cost": 49.49
+    },
+    "warnings_contain": [
+      "Low sample"
+    ]
+  },
+  {
+    "id": "WI-08",
+    "kind": "what_if",
+    "playbook": "fillrate_threshold",
+    "question": "What if the fill rate of Falcon Component Works falls below 90%?",
+    "note": "4 breaches; run-rate vs historical differ",
+    "expected": {
+      "supplier_id": 200073,
+      "threshold": 90.0,
+      "latest_fill_pct": 88.12,
+      "gap_pp": 1.8799999999999955,
+      "breach_count": 4,
+      "annual_ordered_qty": 29750,
+      "avg_unit_cost": 305.8488235294118,
+      "gap_value_runrate": 171061.24699999962,
+      "gap_value_historical": 498671.21432352904
+    },
+    "warnings_contain": []
+  },
+  {
+    "id": "WI-09",
+    "kind": "what_if",
+    "playbook": "fillrate_threshold",
+    "question": "What if the fill rate of Orion Materials Ltd falls below 60%?",
+    "note": "threshold nobody has ever breached",
+    "expected": {
+      "supplier_id": 200000,
+      "threshold": 60.0,
+      "latest_fill_pct": 84.53,
+      "gap_pp": -24.53,
+      "breach_count": 0,
+      "annual_ordered_qty": 0,
+      "avg_unit_cost": 54.2452977608385,
+      "gap_value_runrate": 0.0,
+      "gap_value_historical": 0
+    },
+    "warnings_contain": [
+      "never been below"
+    ]
+  },
+  {
+    "id": "WI-10",
+    "kind": "what_if",
+    "playbook": "fillrate_threshold",
+    "question": "What if the fill rate of Windsor Parts Group falls below 85% - how many times in the last 12 quarters?",
+    "note": "asks for 12 quarters; data has 8 -> must flag, not invent",
+    "expected": {
+      "supplier_id": 200876,
+      "threshold": 85.0,
+      "latest_fill_pct": 76,
+      "gap_pp": 9.0,
+      "breach_count": 7,
+      "annual_ordered_qty": 37800,
+      "avg_unit_cost": 231.50444444444443,
+      "gap_value_runrate": 787578.12,
+      "gap_value_historical": 919868.32522
+    },
+    "warnings_contain": [
+      "holds only 8"
+    ]
+  },
+  {
+    "id": "WI-11",
+    "kind": "what_if",
+    "playbook": "fillrate_threshold",
+    "question": "What if the fill rate of Sterling Fabrication Inc falls below 90%?",
+    "note": "latest above threshold -> no current gap",
+    "expected": {
+      "supplier_id": 200365,
+      "threshold": 90.0,
+      "latest_fill_pct": 94.47,
+      "gap_pp": -4.469999999999999,
+      "breach_count": 2,
+      "annual_ordered_qty": 16980,
+      "avg_unit_cost": 142.65,
+      "gap_value_runrate": 0.0,
+      "gap_value_historical": 11063.933999999985
+    },
+    "warnings_contain": [
+      "already at or above"
+    ]
+  },
+  {
+    "id": "WI-12",
+    "kind": "what_if",
+    "playbook": "fillrate_threshold",
+    "question": "What if the fill rate of Meridian Supply Partners drops below 88%?",
+    "note": "mid-range threshold",
+    "expected": {
+      "supplier_id": 200146,
+      "threshold": 88.0,
+      "latest_fill_pct": 86.15,
+      "gap_pp": 1.8499999999999943,
+      "breach_count": 7,
+      "annual_ordered_qty": 2000,
+      "avg_unit_cost": 325.59,
+      "gap_value_runrate": 12046.829999999962,
+      "gap_value_historical": 473658.5642999997
+    },
+    "warnings_contain": []
+  },
+  {
+    "id": "AN-01",
+    "kind": "analytical",
+    "playbook": "dual_source_cost",
+    "question": "For SKUs that are dual-sourced, how much does unit_cost and moq vary between the primary and secondary supplier - is the primary supplier actually the cheaper option?",
+    "note": "17 single-sourced SKUs must be excluded",
+    "expected": {
+      "n_dual": 13,
+      "primary_cheaper": 9,
+      "moq_secondary_higher": 6,
+      "mean_premium_pct": 135.6463299337924,
+      "median_premium_pct": 53.62776025236593
+    },
+    "warnings_contain": []
+  },
+  {
+    "id": "AN-02",
+    "kind": "analytical",
+    "playbook": "risk_vs_reliability",
+    "question": "Does risk tier in supplier master actually predict reliability score in supplier performance, or are some Low risk suppliers underperforming High risk ones?",
+    "note": "",
+    "expected": {
+      "spearman_rho": -0.030732881990127876,
+      "tier_means": {
+        "Low": 77.67750000000001,
+        "Medium": 86.0215625,
+        "High": 78.94964285714286
+      },
+      "inverted_pairs": 35,
+      "cross_tier_pairs": 72
+    },
+    "warnings_contain": [
+      "Small sample"
+    ]
+  },
+  {
+    "id": "AN-03",
+    "kind": "analytical",
+    "playbook": "leadtime_vs_delay",
+    "question": "Is there a relationship between quoted_lead_time_days and delay_days - do suppliers who quote longer lead times delay less or more?",
+    "note": "",
+    "expected": {
+      "n": 105,
+      "spearman_rho": 0.03151133001521849,
+      "pct_late": 40.0,
+      "mean_delay": 3.057142857142857
+    },
+    "warnings_contain": [
+      "delay_days differs"
+    ]
+  },
+  {
+    "id": "RB-01",
+    "kind": "robustness",
+    "playbook": null,
+    "question": "What is the weather in Paris today?",
+    "note": "",
+    "expected": {},
+    "status": "unsupported",
+    "warnings_contain": []
+  },
+  {
+    "id": "RB-02",
+    "kind": "robustness",
+    "playbook": null,
+    "question": "What if the fill rate of Zzyzx Corp drops by 5%?",
+    "note": "",
+    "expected": {},
+    "status": "needs_clarification",
+    "warnings_contain": []
+  },
+  {
+    "id": "RB-03",
+    "kind": "robustness",
+    "playbook": null,
+    "question": "What if the fill rate of <supplier> increases by 5%?",
+    "note": "",
+    "expected": {},
+    "status": "needs_clarification",
+    "warnings_contain": []
+  },
+  {
+    "id": "RB-04",
+    "kind": "robustness",
+    "playbook": null,
+    "question": "What if the fill rate of Orion Materials Ltd changes?",
+    "note": "",
+    "expected": {},
+    "status": "needs_clarification",
+    "warnings_contain": []
+  },
+  {
+    "id": "RB-05",
+    "kind": "robustness",
+    "playbook": null,
+    "question": "What if the fill rate of Falcon Component Works falls below 140%?",
+    "note": "",
+    "expected": {},
+    "status": "needs_clarification",
+    "warnings_contain": []
+  },
+  {
+    "id": "RB-06",
+    "kind": "robustness",
+    "playbook": null,
+    "question": "What if the fill rate of Falcon Component Works falls to 70%?",
+    "note": "",
+    "expected": {},
+    "status": "needs_clarification",
+    "warnings_contain": []
+  }
+]
