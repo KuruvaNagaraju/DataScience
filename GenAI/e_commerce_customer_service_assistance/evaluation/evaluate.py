@@ -11,7 +11,7 @@ import httpx
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 # ``noqa`` - the import must come after the sys.path tweak above (lint rule E402).
-from app.config import OLLAMA_BASE_URL, EMBEDDING_MODEL, PHOENIX_ENDPOINT, PHOENIX_ENABLED,   # noqa: E402
+from app.config import OLLAMA_BASE_URL, EMBEDDING_MODEL, PHOENIX_ENDPOINT, PHOENIX_ENABLED, PHOENIX_API_KEY  # noqa: E402
 
 # Initialize Phoenix tracing if enabled
 tracer = None
