@@ -7,8 +7,20 @@ intent and formula are resolved up front, arithmetic is plain Python.
 ## Quick start (Python 3.10+)
 
 ```bash
+# Mac setup
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+
+# Windows setup
+py -3.11 -m venv supply_env
+
+Set-ExecutionPolicy -Scope Process Bypass
+
+.\supply_env\Scripts\Activate.ps1
+
+python -m pip install --upgrade pip
+
+python -m pip install -r requirements.txt
 
 # ask one question
 python -m agent.cli "What if the fill rate of Falcon Component Works falls below 90%?"
